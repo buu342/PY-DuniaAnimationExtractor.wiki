@@ -1,1 +1,1 @@
-TODO
+This section seems to contain root bone offset keyframes. I haven't done much investigation here, so check back later.
