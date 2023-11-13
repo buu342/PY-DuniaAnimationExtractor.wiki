@@ -2,7 +2,7 @@ This Wiki provides further documentation into the `.mab` animation format used b
 
 The data inside a MAB file is stored in little-endian format.
 
-The MAB format is composed of a header, and a Section Information section, and then 9 different sections. Click the links below to check more details about each:
+The MAB format is composed of a header, and a Section Information section, and then 9 different sections. Every section is aligned to the nearest 16 byte, padded with zeroes. Click the links below to check more details about each:
 
 [Header](Header)  
 [Section 0 ‐ Section Information](Section-0-%E2%80%90-Section-Information)  
