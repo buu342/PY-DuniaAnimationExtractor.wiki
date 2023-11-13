@@ -1,4 +1,6 @@
-This Wiki provides further documentation into the `.mab` animation format used by the Dunia Engine.
+This Wiki provides further documentation into the `.mab` animation format used by the Dunia Engine. 
+
+The data inside a MAB file is stored in little-endian format.
 
 The MAB format is composed of a header, and a Section Information section, and then 9 different sections. Click the links below to check more details about each:
 
