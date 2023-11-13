@@ -5,7 +5,7 @@ The data inside a MAB file is stored in little-endian format.
 The MAB format is composed of a header, and a Section Information section, and then 9 different sections. Click the links below to check more details about each:
 
 [Header](Header)  
-[Section Information](Section-Information)  
+[Section 0 ‐ Section Information](Section-0-%E2%80%90-Section-Information)  
 Section 1 ‐ Unknown  
 Section 2 ‐ Unknown  
 [Section 3 ‐ Root Rotation](Section-3-%E2%80%90-Root-Rotation)  
