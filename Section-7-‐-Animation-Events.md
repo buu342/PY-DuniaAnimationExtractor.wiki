@@ -1,1 +1,1 @@
-TODO
+This section of the MAB file seems to contain strings which describe animation events (such as particle effects). It will likely also contain the timestamps of said events. Unfortunately, that is all I can say about this section at this time, for I have not looked into it very deeply.
