@@ -16,4 +16,24 @@ You can calculate the offset (from the start of this section) to the last offset
 To find out the size of each rotation data section, you simply subtract an offset value by its next largest. 
 
 ### The rotation data itself
-This is my homework. I am still translating the code that handles this part of the file, so I'm not sure yet how the rotation data is stored.
+Quaternions are stored in three groups of 16-bit values. The first two quaternion components can be obtained by masking out all bits except the first bit (so apply an `0x7FFFF` mask), multiplying by `4.315969e-05`, and then subtracting by `0.7071068`. The third component is obtained the same way, except you don't need to mask it before multiplying. The fourth component of the quaternion is obtained using the following formula:
+```c
+    sqrt(((1.0 - fVar1 * fVar1) - fVar2 * fVar2) - fVar3 * fVar3);
+```
+The order of the components can be obtained by getting the first bit (apply a `0x8000` mask) of the first and second packed quaternion value, and then using the following formula:
+```c
+if ((FirstWord & 0x8000) == 0)
+{
+    if ((SecondWord & 0x8000) != 0)
+        return Quaternion(fVar1, fVar2, fVar4, fVar3);
+}
+else if ((SecondWord & 0x8000) != 0)
+    return Quaternion(fVar1, fVar2, fVar3, fVar4);
+
+if ((FirstWord & 0x8000) != 0)
+    return Quaternion(fVar1, fVar4, fVar2, fVar3);
+return Quaternion(fVar4, fVar1, fVar2, fVar3)
+```
+where `Quaternion` is defined as `Quaternion(x, y, z, w)`.
+
+Quaternions are stored contiguously, somehow... Still figuring it out.
