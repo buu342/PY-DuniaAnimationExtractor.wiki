@@ -7,7 +7,7 @@ After that, you have a 4-byte float value which I'll call the "magic float value
 After the first 8 bytes of this section, you have the first 4-byte offset value. This offset value will point to the start of the first rotation data. Every subsequent 4 bytes contain the offset value for the next set of rotation data.
 
 Using the following formula:
-```
+```c
 ((((int)(magicfloat*ANIMLENGTH)) >> 3)*4) + 8
 ```
 
@@ -18,7 +18,7 @@ To find out the size of each rotation data section, you simply subtract an offse
 ### The rotation data itself
 Quaternions are stored in three groups of 16-bit values. The first two quaternion components can be obtained by masking out all bits except the first bit (so apply an `0x7FFFF` mask), multiplying by `4.315969e-05`, and then subtracting by `0.7071068`. The third component is obtained the same way, except you don't need to mask it before multiplying. The fourth component of the quaternion is obtained using the following formula:
 ```c
-    sqrt(((1.0 - fVar1 * fVar1) - fVar2 * fVar2) - fVar3 * fVar3);
+sqrt(((1.0 - fVar1 * fVar1) - fVar2 * fVar2) - fVar3 * fVar3);
 ```
 The order of the components can be obtained by getting the first bit (apply a `0x8000` mask) of the first and second packed quaternion value, and then using the following formula:
 ```c
